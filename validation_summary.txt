@@ -1,0 +1,4 @@
+Known gully sites tested: 10
+Sites in High/Very High class: 2
+Hit rate: 20.0%
+Mean GESI score at gully sites: 48.5
