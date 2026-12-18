@@ -1,0 +1,21 @@
+name: geoscience
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - rasterio
+  - geopandas
+  - numpy
+  - matplotlib
+  - scikit-learn
+  - pyproj
+  - shapely
+  - fiona
+  - gdal
+  - scipy
+  - pandas
+  - jupyter
+  - pip
+  - pip:
+      - folium
