@@ -1,0 +1,154 @@
+Digital Geohazard Assessment
+A Python-Based Geospatial Framework for Geohazard Susceptibility Assessment
+Digital Geohazard Assessment is a modular, Python-powered geospatial framework designed to process, analyse and integrate environmental and terrain datasets for geohazard susceptibility assessment.
+The project demonstrates how Geographic Information Systems (GIS), remote sensing, spatial data science and computational modelling can be combined to transform complex geospatial datasets into meaningful information for environmental assessment and decision support.
+
+The initial implementation focuses on gully erosion susceptibility assessment in Orumba North Local Government Area, Anambra State, Nigeria.
+
+Project Overview
+Geohazards such as gully erosion are influenced by the interaction of multiple environmental and terrain-related factors. Understanding their spatial distribution requires the integration and analysis of different geospatial datasets.
+This project addresses that challenge through an automated, five-stage Python-GIS workflow.
+The framework processes terrain, land-cover, vegetation, soil, rainfall and other conditioning factors, integrates them through a weighted-overlay modelling approach, and generates a geohazard susceptibility index.
+The objective is to establish a reusable and adaptable geospatial workflow that can support geohazard screening and environmental assessment.
+
+Key Objectives
+- Automate geospatial data processing and terrain analysis using Python.
+- Extract relevant environmental and geomorphological conditioning factors.
+- Integrate multiple spatial variables through algorithmic modelling.
+- Generate classified geohazard susceptibility maps.
+- Support model evaluation using known gully-prone locations.
+- Establish a modular framework that can be adapted to other geographical areas.
+
+Technical Workflow
+The project is organised into five modular Python scripts.
+
+Stage 1: Terrain Analysis
+Script: `01_terrain_analysis.py`
+Processes Digital Elevation Model (DEM) data to derive terrain-related conditioning factors.
+
+Key operations include:
+- DEM clipping and reprojection.
+- Slope analysis.
+- Aspect analysis.
+- Curvature analysis.
+- Topographic Wetness Index (TWI) generation.
+- Slope reclassification.
+
+Stage 2: Land Use, Land Cover and Vegetation Analysis
+Script: `02_lulc_ndvi.py`
+Processes Sentinel-2 satellite imagery to derive land-cover and vegetation information.
+Key operations include:
+- Satellite band processing.
+- Normalised Difference Vegetation Index (NDVI) calculation.
+- Random Forest land-use/land-cover classification.
+- Land-cover reclassification.
+
+Stage 3: Soil and Rainfall Analysis
+Script: `03_soil_rainfall.py`
+Processes soil and rainfall information to represent additional environmental conditioning factors.
+
+Key operations include:
+- Soil erodibility factor estimation.
+- SoilGrids or polygon-based soil data processing.
+- Rainfall data processing.
+- Raster reclassification.
+
+Stage 4: Weighted Overlay Modelling
+Script: `04_weighted_overlay.py`
+Integrates the conditioning factors using a weighted linear combination approach to generate the Geohazard Susceptibility Index (GESI).
+The model incorporates eight factors:
+1. Slope
+2. Land Use/Land Cover
+3. Soil erodibility
+4. Rainfall
+5. NDVI
+6. Elevation
+7. Drainage proximity
+8. Curvature
+
+The weighted factors are combined to produce a continuous susceptibility index, which is subsequently classified into five categories:
+- Very Low
+- Low
+- Moderate
+- High
+- Very High
+
+Stage 5: Validation and Export
+Script: `05_validate_export.py`
+Evaluates the model output against available known gully locations and generates final assessment products.
+
+Outputs include:
+- Classified susceptibility raster.
+- Susceptibility maps.
+- Area statistics.
+- Validation tables.
+- Summary reports.
+- Interactive HTML visualisation.
+
+Technology Stack
+The project uses open-source geospatial and scientific Python libraries.
+Technology                                   Application 
+Python                                       Workflow automation and computational processing 
+Rasterio                                     Raster data processing 
+GeoPandas                                    Vector data management 
+NumPy                                        Numerical computation 
+Scikit-learn                                 Random Forest classification 
+Matplotlib                                   Data visualisation and map generation 
+QGIS                                         Geospatial inspection and analysis 
+
+Expected Outputs
+The workflow generates several geospatial and analytical products, including:
+- `gesi.tif` – Continuous Geohazard Susceptibility Index.
+- `gesi_classified.tif` – Classified susceptibility raster.
+- `class_area_summary.csv` – Area statistics for susceptibility classes.
+- `gesi_susceptibility_map.png` – Final susceptibility map.
+- Validation tables and summary reports.
+- Interactive HTML map.
+
+Potential Applications
+The framework provides a foundation for geospatial analysis and environmental decision support in areas such as:
+- Gully erosion susceptibility assessment.
+- Environmental monitoring.
+- Terrain and hydrological analysis.
+- Land degradation assessment.
+- Geohazard screening.
+- Environmental planning and management.
+
+Future Development
+The project provides a foundation for further development into a more comprehensive geospatial intelligence framework.
+Potential extensions include:
+- Integration of UAV/drone-derived high-resolution terrain data.
+- Multi-resolution geospatial analysis.
+- Machine-learning-based susceptibility modelling.
+- Advanced spatial statistical analysis.
+- Automated geospatial reporting.
+- Web-based geospatial visualisation.
+- Integration of additional geohazard conditioning factors.
+
+These are proposed development directions and should not be interpreted as features already implemented in the current version.
+Scientific Considerations and Limitations
+The current susceptibility model uses a multi-criteria weighted-overlay approach. Its outputs represent relative spatial susceptibility based on the selected conditioning factors and assigned weights.
+The model should not be interpreted as definitive proof of causation or as a direct measurement of future hazard probability.
+Model performance and reliability depend on input data quality, factor selection, weight assignment, spatial resolution and the availability of independent validation data.
+The Random Forest component in the current workflow is used for land-use/land-cover classification; the weighted-overlay susceptibility model itself is not a machine-learning prediction model.
+
+Project Status
+Initial implementation: Python-based GIS workflow for gully erosion susceptibility assessment.
+
+The framework is intended for continued development, testing and adaptation.
+
+Author and Project Vision
+Developed as part of the broader vision of **ProDigium Intelligence Platform**, focusing on the intersection of:
+- Spatial Data Science
+- Geospatial Technology
+- Algorithmic Modelling
+- Python-Based Automation
+- Predictive Geospatial Analytics
+- Geospatial Artificial Intelligence
+
+Our goal is to transform complex spatial datasets into structured analytical workflows and intelligent solutions for real-world challenges.
+Prodigium Intelligence Platform
+Spatial Data. Data Science. Algorithmic Intelligence.
+
+License
+A suitable open-source licence can be selected and added before public distribution. Until then, all rights remain with the project author.
